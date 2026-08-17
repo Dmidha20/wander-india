@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Avenir Next", "Segoe UI", sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+}
+
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; background: #f7f7ff; }
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes pulse-ring {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(255 111 97 / 0.30); }
+  50% { box-shadow: 0 0 0 9px rgb(255 111 97 / 0); }
+}
+
+.animate-rise-in { animation: rise-in .65s cubic-bezier(.2,.75,.25,1) both; }
+.animate-rise-in-delayed { animation: rise-in .65s .12s cubic-bezier(.2,.75,.25,1) both; }
+.animate-float { animation: float 5s ease-in-out infinite; }
+.animate-pulse-ring { animation: pulse-ring 2.5s ease-in-out infinite; }
+
+::selection { background: #c4b5fd; color: #231b55; }
+
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&display=swap');
