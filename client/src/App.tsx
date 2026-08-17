@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import DestinationDetails from "./components/DestinationDetails";
-import PreferenceForm, { type Preferences } from "./components/PreferenceForm";
+import type { Preferences } from "./components/PreferenceForm";
 
 import {
   exploreDestinations,
@@ -41,15 +41,9 @@ function App() {
 
     try {
       const [recommendations, activity, explore] = await Promise.all([
-        getRecommendations(
-          preferences.interest,
-          preferences.budget
-        ),
+        getRecommendations(preferences.interest, preferences.budget),
         getDestinationsByActivity(preferences.activity),
-        exploreDestinations(
-          preferences.activity,
-          preferences.interest
-        ),
+        exploreDestinations(preferences.activity, preferences.interest),
       ]);
 
       setResults({
@@ -64,7 +58,7 @@ function App() {
       setError(
         searchError instanceof Error
           ? searchError.message
-          : "Something went wrong while searching."
+          : "Something went wrong while searching.",
       );
     } finally {
       setIsLoading(false);
@@ -78,14 +72,12 @@ function App() {
     setIsDetailsLoading(true);
 
     try {
-      setSelectedDestination(
-        await getDestinationDetails(destination.id)
-      );
+      setSelectedDestination(await getDestinationDetails(destination.id));
     } catch (detailsRequestError) {
       setDetailsError(
         detailsRequestError instanceof Error
           ? detailsRequestError.message
-          : "Unable to load destination details."
+          : "Unable to load destination details.",
       );
     } finally {
       setIsDetailsLoading(false);
